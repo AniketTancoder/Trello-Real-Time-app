@@ -1,0 +1,149 @@
+.card {
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--easing);
+  position: relative;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.card.dragging {
+  opacity: 0.8;
+  transform: rotate(5deg) scale(1.05);
+  box-shadow: 0 20px 60px var(--glass-shadow);
+  border: 2px solid transparent;
+  background: linear-gradient(var(--glass-bg), var(--glass-bg)) padding-box, var(--gradient-primary) border-box;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  z-index: 1000;
+  animation: glowPulse 1s infinite;
+}
+
+.card-content {
+  cursor: pointer;
+}
+
+.card-content h4 {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--text-primary);
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.card-description {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--space-2);
+  word-wrap: break-word;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-light);
+}
+
+.card-id {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: 600;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-edit {
+  animation: fadeIn var(--duration-normal) var(--easing);
+}
+
+.card-title-input {
+  width: 100%;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  background: white;
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: all var(--duration-normal) var(--easing);
+}
+
+.card-title-input::placeholder {
+  color: var(--text-muted);
+}
+
+.card-title-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+  background: linear-gradient(white, white) padding-box, var(--gradient-primary) border-box;
+}
+
+.card-desc-input {
+  width: 100%;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  font-size: var(--font-size-sm);
+  resize: vertical;
+  min-height: 80px;
+  background: white;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+  font-family: inherit;
+  transition: all var(--duration-normal) var(--easing);
+}
+
+.card-desc-input::placeholder {
+  color: var(--text-muted);
+}
+
+.card-desc-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+  background: linear-gradient(white, white) padding-box, var(--gradient-primary) border-box;
+}
+
+.card-edit-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.card-edit-actions button {
+  flex: 1;
+  min-width: 80px;
+}
+
+.card:nth-child(1) { animation: slideUpStagger 0.6s ease-out; }
+.card:nth-child(2) { animation: slideUpStagger 0.6s ease-out 0.1s both; }
+.card:nth-child(3) { animation: slideUpStagger 0.6s ease-out 0.2s both; }
+.card:nth-child(4) { animation: slideUpStagger 0.6s ease-out 0.3s both; }
+.card:nth-child(5) { animation: slideUpStagger 0.6s ease-out 0.4s both; }
+.card:nth-child(6) { animation: slideUpStagger 0.6s ease-out 0.5s both; }
+.card:nth-child(7) { animation: slideUpStagger 0.6s ease-out 0.6s both; }
+.card:nth-child(8) { animation: slideUpStagger 0.6s ease-out 0.7s both; }
+.card:nth-child(9) { animation: slideUpStagger 0.6s ease-out 0.8s both; }
+.card:nth-child(10) { animation: slideUpStagger 0.6s ease-out 0.9s both; }

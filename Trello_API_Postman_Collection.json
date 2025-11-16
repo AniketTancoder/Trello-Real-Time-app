@@ -1,0 +1,294 @@
+{
+  "info": {
+    "name": "Trello Real-time API Collection",
+    "description": "Complete Postman collection for testing all Trello API endpoints with real-time sync",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Boards",
+      "item": [
+        {
+          "name": "Get All Boards",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/boards",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "boards"]
+            },
+            "description": "Retrieve all boards from Trello API"
+          }
+        },
+        {
+          "name": "Create Board",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Board\",\n  \"defaultLists\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/boards",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "boards"]
+            },
+            "description": "Create a new board with default lists"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('boardId', response.id);",
+                  "    console.log('Board created with ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Lists",
+      "item": [
+        {
+          "name": "Get Board Lists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/boards/{{boardId}}/lists",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "boards", "{{boardId}}", "lists"]
+            },
+            "description": "Get all lists for a specific board"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const lists = pm.response.json();",
+                  "    if (lists.length > 0) {",
+                  "        pm.collectionVariables.set('listId', lists[0].id);",
+                  "        console.log('First list ID set to:', lists[0].id);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create List",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"boardId\": \"{{boardId}}\",\n  \"name\": \"New List\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/lists",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "lists"]
+            },
+            "description": "Create a new list on the specified board"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Cards (Tasks)",
+      "item": [
+        {
+          "name": "Get List Cards",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/lists/{{listId}}/cards",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "lists", "{{listId}}", "cards"]
+            },
+            "description": "Get all cards/tasks for a specific list"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const cards = pm.response.json();",
+                  "    if (cards.length > 0) {",
+                  "        pm.collectionVariables.set('cardId', cards[0].id);",
+                  "        console.log('First card ID set to:', cards[0].id);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Card (Task)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"boardId\": \"{{boardId}}\",\n  \"listId\": \"{{listId}}\",\n  \"name\": \"New Task\",\n  \"desc\": \"Task description\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tasks",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "tasks"]
+            },
+            "description": "Create a new card/task on the specified list"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('cardId', response.id);",
+                  "    console.log('Card created with ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Card (Task)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Task Name\",\n  \"desc\": \"Updated description\",\n  \"idList\": \"{{listId}}\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tasks/{{cardId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "tasks", "{{cardId}}"]
+            },
+            "description": "Update an existing card/task"
+          }
+        },
+        {
+          "name": "Delete Card (Task)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/tasks/{{cardId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "tasks", "{{cardId}}"]
+            },
+            "description": "Delete a card/task"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Real-time Testing",
+      "item": [
+        {
+          "name": "Test WebSocket Connection",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/socket.io/?EIO=4&transport=polling",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["socket.io", ""],
+              "query": [
+                {
+                  "key": "EIO",
+                  "value": "4"
+                },
+                {
+                  "key": "transport",
+                  "value": "polling"
+                }
+              ]
+            },
+            "description": "Test WebSocket connection for real-time updates"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "boardId",
+      "value": "",
+      "type": "string",
+      "description": "Board ID - automatically set after creating a board"
+    },
+    {
+      "key": "listId",
+      "value": "",
+      "type": "string",
+      "description": "List ID - automatically set after fetching lists"
+    },
+    {
+      "key": "cardId",
+      "value": "",
+      "type": "string",
+      "description": "Card ID - automatically set after creating/fetching cards"
+    }
+  ]
+}
